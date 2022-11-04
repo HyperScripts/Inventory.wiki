@@ -77,3 +77,17 @@ addCommandHandler('verifyItem', function( player, cmd, item )
     end
 end)
 ```
+
+### ⚒ Comando de getInformations
+
+```lua
+addCommandHandler('getInformations', function( player )
+  local inventory = exports['[HS]Inventory']
+  local informations = inventory:getInformations(player, tostring(item))
+  if informations then
+        iprint(informations[1]['account'], informations[1]['kg'], informations[1]['max'])
+    else
+        iprint("Não há dados na tabela [informations] para este player")
+    end
+end)
+```
