@@ -13,3 +13,20 @@ exports['[HS]Inventory']:getFilterItem(player, 'drinks') -- elemento player, cla
 exports['[HS]Inventory']:notify_item(player, 'donut', 100, 'Recebido') -- elemento player, nome item, quantidade, nome ação.
 exports['[HS]Inventory']:closeInventory(player) -- elemento player.
 ```
+
+# ❓Exemplos via comando de como utilizar:
+
+### ⚒ Comando de giveItem
+
+```lua
+addCommandHandler('giveitem', function( player, cmd, item, quantidade )
+    if item and quantidade then
+        local inventory = exports['[HS]Inventory']
+        inventory:giveItem(player, tostring(item), tonumber(quantidade))
+        inventory:notify_item(player, item, tonumber(quantidade), 'Recebido')
+        iprint(''..quantidade..'x do item '..item..' setado com sucesso.')
+    else
+        iprint("Digite /giveitem + item + quantidade")
+    end
+end)
+```
