@@ -30,3 +30,32 @@ addCommandHandler('giveitem', function( player, cmd, item, quantidade )
     end
 end)
 ```
+
+### ⚒ Comando de takeItem + notify
+
+```lua
+addCommandHandler('takeitem', function( player, cmd, item, quantidade )
+    if item and quantidade then
+        local inventory = exports['[HS]Inventory']
+        inventory:takeItem(player, tostring(item), tonumber(quantidade))
+        inventory:notify_item(player, item, tonumber(quantidade), 'Retirado')
+        iprint(''..quantidade..'x do item '..item..' retirado com sucesso.')
+    else
+        iprint("Digite /takeitem + item + quantidade")
+    end
+end)
+```
+
+### ⚒ Comando de getItem
+
+```lua
+addCommandHandler('getItem', function( player, cmd, item )
+    if item then
+        local inventory = exports['[HS]Inventory']
+        local quantidade = inventory:getItem(player, tostring(item))
+        iprint('Você possui '..quantidade..'x do item '..item..'.')
+    else
+        iprint("Digite /getItem + item")
+    end
+end)
+```
