@@ -105,3 +105,40 @@ addCommandHandler('getPlayerKilos', function( player )
     end
 end)
 ```
+
+
+### ⚒ Comando de getAllItens
+
+```lua
+addCommandHandler('getAllItens', function( player )
+  local inventory = exports['[HS]Inventory']
+  local getItems = inventory:getAllItens(player)
+  if getItems then
+        for i = 1, #getItems do 
+            iprint('Item: '..getItems[i]['item']..' - Quantidade: '..getItems[i]['quantidade'])
+        end
+    else
+        iprint("Sua mochila está com o peso máximo permitido.")
+    end
+end)
+```
+
+### ⚒ Comando de getAllItensAccount
+
+```lua
+addCommandHandler('getAllItensAccount', function( player, cmd, account )
+  if account then
+  local inventory = exports['[HS]Inventory']
+  local getItems = inventory:getAllItens(player, account)
+  if getItems then
+        for i = 1, #getItems do 
+            iprint('Item: '..getItems[i]['item']..' - Quantidade: '..getItems[i]['quantidade'])
+        end
+    else
+        iprint("Sua mochila está com o peso máximo permitido.")
+      end
+    else
+        iprint('Digite /getAllItensAccount + account')
+    end
+end)
+```
