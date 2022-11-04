@@ -73,7 +73,7 @@ addCommandHandler('verifyItem', function( player, cmd, item )
             iprint("Este item não existe")
         end
     else
-        iprint("Digite /getItem + item")
+        iprint("Digite /verifyItem + item")
     end
 end)
 ```
