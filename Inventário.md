@@ -83,11 +83,25 @@ end)
 ```lua
 addCommandHandler('getInformations', function( player )
   local inventory = exports['[HS]Inventory']
-  local informations = inventory:getInformations(player, tostring(item))
+  local informations = inventory:getInformations(player)
   if informations then
         iprint(informations[1]['account'], informations[1]['kg'], informations[1]['max'])
     else
         iprint("Não há dados na tabela [informations] para este player")
+    end
+end)
+```
+
+### ⚒ Comando de getPlayerKilos
+
+```lua
+addCommandHandler('getPlayerKilos', function( player )
+  local inventory = exports['[HS]Inventory']
+  local verifyKilos = inventory:getPlayerKilos(player)
+  if verifyKilos then
+        iprint("Sua mochila aceita mais items.")
+    else
+        iprint("Sua mochila está com o peso máximo permitido.")
     end
 end)
 ```
