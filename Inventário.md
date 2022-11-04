@@ -16,7 +16,7 @@ exports['[HS]Inventory']:closeInventory(player) -- elemento player.
 
 # ❓Exemplos via comando de como utilizar:
 
-### ⚒ Comando de giveItem
+### ⚒ Comando de giveItem + notify
 
 ```lua
 addCommandHandler('giveitem', function( player, cmd, item, quantidade )
