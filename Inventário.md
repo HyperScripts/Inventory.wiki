@@ -59,3 +59,21 @@ addCommandHandler('getItem', function( player, cmd, item )
     end
 end)
 ```
+
+### ⚒ Comando de getItemExists
+
+```lua
+addCommandHandler('verifyItem', function( player, cmd, item )
+    if item then
+        local inventory = exports['[HS]Inventory']
+        local verify, item_config = inventory:getItemExists(player, tostring(item))
+        if verify then
+            iprint("Este item existe")
+         else
+            iprint("Este item não existe")
+        end
+    else
+        iprint("Digite /getItem + item")
+    end
+end)
+```
